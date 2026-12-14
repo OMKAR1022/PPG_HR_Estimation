@@ -30,3 +30,11 @@ Mean absolute error 2.91 BPM, mean correlation 0.973 (raw PPG: 14.97 BPM, 0.607)
   `endfor` replaced by `end` so the file also parses in MATLAB.
 - Original README renamed `README_original_repo.md`. Original code by Rajab Murtaja
   (github.com/rajab-m/PPG_denoisong_adaptiveFiltering). Data: Zhang, Pi, Liu, TROIKA, IEEE TBME 2015.
+
+## Known limitation: test-set accuracy
+Mean absolute error with RLS (order 64), checked on the first three test files: test1 12.9 BPM (raw PPG 19.1),
+test2 8.1 (raw 10.9), test3 3.9 (raw 12.2). The filter still beats raw PPG on all three, but is much weaker than on
+training files 1-5 (2.9 BPM average). The settings (tolerances, thresholds) were probably tuned on the training data.
+In test1 the estimate sits near 99 BPM while the ECG shows about 73 BPM (t = 48-86 s), which looks like the
+spectral peak locking onto motion rather than the pulse. Using the second PPG channel gave similar results.
+Test files have 5 rows (PPG1, PPG2, accX, accY, accZ) and no ECG, as `hr_estimate.m` assumes.
